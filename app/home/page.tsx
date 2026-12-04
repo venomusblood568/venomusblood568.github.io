@@ -5,6 +5,7 @@ import Header from "../components/header";
 import HexBackground from "../components/Hexbackground";
 import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 import GitHubGraph from "../components/GitHubGraph";
+import TypeGarden from "../components/TypeGarden";
 
 const TECHS = [
   "TypeScript",
@@ -139,7 +140,7 @@ export default function HomePage() {
   const allIds = EXPERIENCES.map((e) => e.id);
   const [openSet, setOpenSet] = useState<Set<string>>(new Set(allIds));
   const [isDark, setIsDark] = useState(false);
-  const { displayed, done } = useTypewriter("Gourav Anand", 90, 500);
+  // const { displayed, done } = useTypewriter("Gourav Anand", 90, 500);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -194,14 +195,8 @@ export default function HomePage() {
                 className="text-4xl sm:text-5xl font-normal mb-4 leading-tight"
                 style={{ color: textPri }}
               >
-                <span
-                  className={`inline-block overflow-hidden whitespace-nowrap border-r-2 pr-1 ${
-                    done ? "animate-[blink_0.9s_step-end_infinite]" : ""
-                  }`}
-                  style={{ borderColor: accent }}
-                >
-                  {displayed}
-                </span>
+                <h1 className="sr-only">Gourav Anand</h1>
+<TypeGarden text="Gourav Anand" accent={accent} isDark={isDark} />
               </h1>
 
               <p
