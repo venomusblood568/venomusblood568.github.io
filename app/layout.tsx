@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import ClientBody from "./ClientBody";
 import SiteFooter from "./components/SiteFooter";
+import SoulFlame from "./components/SoulFlame";
 
 export const metadata: Metadata = {
   title: "Gourav Anand Jha",
@@ -20,6 +21,7 @@ export default function RootLayout({
         <ClientBody>
           {children}
           <SiteFooter />
+          <SoulFlame />
         </ClientBody>
       </body>
     </html>

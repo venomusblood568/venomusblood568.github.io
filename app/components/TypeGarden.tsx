@@ -318,6 +318,10 @@ export default function TypeGarden({ text, accent, isDark }: Props) {
               const h = -p[1];
               return [l.x + p[0] * S + windAt(l.x, now) * S * h * h * 0.6, y0 + p[1] * S];
             });
+            // bend the stem inward if its flower would cross a canvas edge
+            const edge = e.R * S * 1.2 + 2, tipX = pts[24][0];
+            const shift = Math.max(edge - tipX, 0) + Math.min(W - edge - tipX, 0);
+            if (shift) pts.forEach((p, k) => { p[0] += shift * (k / 24); });
             if (n === 0 && fr > 0) {
               g.strokeStyle = C.stem;
               g.lineWidth = S * 0.022;
