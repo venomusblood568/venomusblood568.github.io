@@ -324,7 +324,10 @@ export default function TypeGarden({ text, accent, isDark }: Props) {
               g.lineCap = "round";
               g.beginPath();
               const m = Math.max(1, Math.floor(fr * 24));
-              for (let k = 0; k <= m; k++) (k ? g.lineTo(pts[k][0], pts[k][1]) : g.moveTo(pts[0][0], pts[0][1]));
+              for (let k = 0; k <= m; k++) {
+                if (k) g.lineTo(pts[k][0], pts[k][1]);
+                else g.moveTo(pts[0][0], pts[0][1]);
+              }
               g.stroke();
               e.lv.forEach((v) => {
                 if (fr <= v.u) return;
@@ -438,6 +441,7 @@ export default function TypeGarden({ text, accent, isDark }: Props) {
         className="relative h-[190px] sm:h-[250px] cursor-text select-none"
         aria-hidden="true"
         onPointerDown={(e) => {
+          e.preventDefault(); // keeps the browser from taking focus back off the input
           inp.current?.focus({ preventScroll: true });
           const r = e.currentTarget.getBoundingClientRect();
           api.current?.fly(e.clientX - r.left, e.clientY - r.top);
@@ -447,7 +451,7 @@ export default function TypeGarden({ text, accent, isDark }: Props) {
       </div>
       <input
         ref={inp}
-        aria-label="Type to grow the garden. Space cuts, backspace withers, enter clears."
+        aria-label="Type to grow the garden. Backspace withers, enter clears."
         className="absolute opacity-0 pointer-events-none"
         style={{ width: 1, height: 1, fontSize: 16 }}
         autoCapitalize="off"

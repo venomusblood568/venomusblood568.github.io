@@ -69,29 +69,6 @@ const EXPERIENCES = [
 
 const sectionLabel = (name: string) => `// ${name}`;
 
-function useTypewriter(text: string, speed = 80, startDelay = 400) {
-  const [displayed, setDisplayed] = useState("");
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    let i = 0;
-    const timeout = setTimeout(() => {
-      const interval = setInterval(() => {
-        setDisplayed(text.slice(0, i + 1));
-        i++;
-        if (i >= text.length) {
-          clearInterval(interval);
-          setDone(true);
-        }
-      }, speed);
-      return () => clearInterval(interval);
-    }, startDelay);
-    return () => clearTimeout(timeout);
-  }, [text, speed, startDelay]);
-
-  return { displayed, done };
-}
-
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
@@ -140,7 +117,6 @@ export default function HomePage() {
   const allIds = EXPERIENCES.map((e) => e.id);
   const [openSet, setOpenSet] = useState<Set<string>>(new Set(allIds));
   const [isDark, setIsDark] = useState(false);
-  // const { displayed, done } = useTypewriter("Gourav Anand", 90, 500);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -191,13 +167,19 @@ export default function HomePage() {
                 $ whoami
               </p>
 
-              <h1
+              <div
                 className="text-4xl sm:text-5xl font-normal mb-4 leading-tight"
                 style={{ color: textPri }}
               >
                 <h1 className="sr-only">Gourav Anand</h1>
-<TypeGarden text="Gourav Anand" accent={accent} isDark={isDark} />
-              </h1>
+                <div aria-hidden="true">
+                  <TypeGarden
+                    text="Gourav Anand"
+                    accent={accent}
+                    isDark={isDark}
+                  />
+                </div>
+              </div>
 
               <p
                 className="text-sm mb-5 opacity-0 animate-[fadeup_0.5s_ease_1.8s_forwards]"
@@ -378,7 +360,9 @@ export default function HomePage() {
 
                         <div className="pb-8 flex-1 min-w-0">
                           <button
+                            type="button"
                             onClick={() => toggle(exp.id)}
+                            aria-expanded={isOpen}
                             className="w-full text-left"
                           >
                             <div className="flex items-center gap-2.5 flex-wrap">
@@ -428,13 +412,6 @@ export default function HomePage() {
                                   className="flex items-start gap-2 text-sm"
                                   style={{ color: textMid }}
                                 >
-                                  {/*
-                                    Fixed: was a Unicode "▸" glyph with mt-0.5,
-                                    which never lines up consistently with the
-                                    text baseline across browsers/fonts.
-                                    Replaced with an inline SVG chevron sized
-                                    and offset to sit on the first text line.
-                                  */}
                                   <svg
                                     className="shrink-0"
                                     style={{ marginTop: 6 }}
