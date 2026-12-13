@@ -93,7 +93,7 @@ export default function Blog() {
   const divider = isDark ? "#1f2937" : "#e5e7eb";
   const textPri = isDark ? "#f0f0f0" : "#111827";
   const textMid = isDark ? "#9ca3af" : "#6b7280";
-  const textDim = isDark ? "#374151" : "#9ca3af";
+  const textDim = isDark ? "#9ca3af" : "#6b7280";
   const tagBorder = isDark ? "#1f3d2a" : "#bbf7d0";
   const inputBorder = isDark ? "#1f2937" : "#e5e7eb";
 
