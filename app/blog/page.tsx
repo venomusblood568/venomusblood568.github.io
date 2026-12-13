@@ -5,95 +5,24 @@ import Header from "../components/header";
 import Link from "next/link";
 import { slugify } from "../lib/slugify";
 import HexBackground from "../components/Hexbackground";
+import postsData from "./posts.json";
 
 type Post = {
   title: string;
-  date: string;
+  date: string; // YYYY-MM-DD, same as the frontmatter
   readTime: string;
-  year: number;
   tags?: string[];
 };
 
-const posts: Post[] = [
-  {
-    title: "Want to escape reality read this",
-    date: "May 28, 2025",
-    readTime: "2 min",
-    year: 2025,
-  },
-  {
-    title: "Transactions in Mongoose",
-    date: "Jun 2, 2025",
-    readTime: "3 min",
-    year: 2025,
-  },
-  {
-    title: "CORS under the hood",
-    date: "July 2, 2025",
-    readTime: "3 min",
-    year: 2025,
-  },
-  {
-    title: "Microservices: What?",
-    date: "Oct 12, 2025",
-    readTime: "3 min",
-    year: 2025,
-  },
-  {
-    title: "Simply create portal",
-    date: "Dec 30, 2025",
-    readTime: "3 min",
-    year: 2025,
-  },
-  {
-    title: "When Analytics Miss a User",
-    date: "Jan 18, 2026",
-    readTime: "3 min",
-    year: 2026,
-  },
-  {
-    title: "Intro to Headless UI Architecture",
-    date: "Jan 24, 2026",
-    readTime: "3 min",
-    year: 2026,
-    tags: ["architecture", "frontend", "headless-ui"],
-  },
-  {
-    title: "Headless UI Architecture: One Layer, One Responsibility",
-    date: "Feb 8, 2026",
-    readTime: "4 min",
-    year: 2026,
-    tags: ["architecture", "system-design", "frontend", "react", "typescript"],
-  },
-  {
-    title: "I Was Reopening the Same 7 Websites Every Day",
-    date: "Jun 14, 2026",
-    readTime: "2 min",
-    year: 2026,
-    tags: ["git", "internals", "devtools"],
-  },
-  {
-    title: "A Random Thought That Removed Four User Steps",
-    date: "Aug 16, 2026",
-    readTime: "2 min",
-    year: 2026,
-    tags: ["product-design", "system-design", "ux", "frontend", "developer"],
-  },
-  {
-    title: "A Problem Deeper Than It Appears",
-    date: "Aug 19, 2026",
-    readTime: "3 min",
-    year: 2026,
-    tags: ["system-design", "product-design", "ux", "architecture"],
-  },
-  {
-    title: "That Looks Sick. Now Make It Work.",
-    date: "Aug 23, 2026",
-    readTime: "4 min",
-    year: 2026,
-    tags: ["ux-design", "product-design", "web-development", "design"],
-  },
-];
+const posts: Post[] = postsData;
+
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
@@ -125,7 +54,8 @@ function FadeSection({
   children: React.ReactNode;
   delay?: number;
 }) {
-  const { ref, inView } = useInView();
+  // threshold 0: a long year section may never be 15% visible on a phone
+  const { ref, inView } = useInView(0);
   return (
     <div
       ref={ref}
@@ -163,7 +93,7 @@ export default function Blog() {
   const divider = isDark ? "#1f2937" : "#e5e7eb";
   const textPri = isDark ? "#f0f0f0" : "#111827";
   const textMid = isDark ? "#9ca3af" : "#6b7280";
-  const textDim = isDark ? "#374151" : "#9ca3af";
+  const textDim = isDark ? "#9ca3af" : "#6b7280";
   const tagBorder = isDark ? "#1f3d2a" : "#bbf7d0";
   const inputBorder = isDark ? "#1f2937" : "#e5e7eb";
 
@@ -190,8 +120,8 @@ export default function Blog() {
 
   const postsByYear = sortedPosts.reduce(
     (acc, post) => {
-      if (!acc[post.year]) acc[post.year] = [];
-      acc[post.year].push(post);
+      const year = new Date(post.date).getUTCFullYear();
+      (acc[year] ||= []).push(post);
       return acc;
     },
     {} as Record<number, Post[]>,
@@ -259,7 +189,7 @@ export default function Blog() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="search posts..."
-                className="text-sm flex-1 bg-transparent outline-none font-mono"
+                className="text-sm flex-1 min-w-0 bg-transparent outline-none font-mono"
                 style={{ color: textPri }}
               />
               {hasActiveFilter && (
@@ -332,7 +262,7 @@ export default function Blog() {
 
                     return (
                       <li
-                        key={idx}
+                        key={slug}
                         style={{
                           borderBottom: `1px solid ${isDark ? "#111" : "#f3f4f6"}`,
                         }}
@@ -364,10 +294,11 @@ export default function Blog() {
                               </span>
                             </span>
                             <time
+                              dateTime={post.date}
                               className="text-xs flex-shrink-0 whitespace-nowrap"
                               style={{ color: textDim }}
                             >
-                              {post.date} · {post.readTime}
+                              {formatDate(post.date)} · {post.readTime}
                             </time>
                           </div>
 
