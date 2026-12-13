@@ -8,6 +8,7 @@ import GitHubGraph from "../components/GitHubGraph";
 import TypeGarden from "../components/TypeGarden";
 import LatestWriting from "../components/LatestWriting";
 import ExperienceGraph from "../components/ExperienceGraph";
+import WhoamiReveal from "../components/WhoamiReveal";
 
 const TECHS = [
   "TypeScript",
@@ -97,33 +98,28 @@ export default function HomePage() {
           <div className="w-full max-w-3xl font-mono">
             {/* ── HERO ── */}
             <section className="mb-16">
-              <p
-                className="text-sm mb-4 opacity-0 animate-[fadeup_0.4s_ease_0.2s_forwards]"
-                style={{ color: accent }}
-              >
-                $ whoami
-              </p>
-
-              <div
-                className="text-4xl sm:text-5xl font-normal mb-4 leading-tight"
-                style={{ color: textPri }}
-              >
-                <h1 className="sr-only">Gourav Anand</h1>
-                <div aria-hidden="true">
-                  <TypeGarden
-                    text="Gourav Anand"
-                    accent={accent}
-                    isDark={isDark}
-                  />
+              <h1 className="sr-only">Gourav Anand</h1>
+              <WhoamiReveal accent={accent} isDark={isDark}>
+                <div
+                  className="text-4xl sm:text-5xl font-normal mb-4 leading-tight"
+                  style={{ color: textPri }}
+                >
+                  <div aria-hidden="true">
+                    <TypeGarden
+                      text="Gourav Anand"
+                      accent={accent}
+                      isDark={isDark}
+                    />
+                  </div>
                 </div>
-              </div>
 
-              <p
-                className="text-sm mb-5 opacity-0 animate-[fadeup_0.5s_ease_1.8s_forwards]"
-                style={{ color: accent }}
-              >
-                Software Engineer · Builder · Anime Enjoyer · Delhi
-              </p>
+                <p
+                  className="text-sm mb-5 opacity-0 animate-[fadeup_0.5s_ease_1.8s_forwards]"
+                  style={{ color: accent }}
+                >
+                  Software Engineer · Builder · Anime Enjoyer · Delhi
+                </p>
+              </WhoamiReveal>
 
               <p
                 className="text-sm leading-relaxed max-w-lg mb-8 opacity-0 animate-[fadeup_0.5s_ease_2.1s_forwards]"
