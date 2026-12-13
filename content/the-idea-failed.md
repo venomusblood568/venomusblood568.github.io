@@ -2,7 +2,7 @@
 title: "The idea failed"
 date: "2026-11-06"
 readTime: "2 min"
-tags: ["developer", "programming", "startup-lessons", "web-development", "learning"]
+tags: ["product"]
 ---
 
 In one of my earlier blogs, I shared one problem, and that was → in the result section, we want to show operations and the ability to transfer the result into another operation so we can minimize user friction and they can perform operations as easily as possible.

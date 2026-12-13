@@ -2,7 +2,7 @@
 title: "Journey to Understand a New Codebase"
 date: "2026-11-07"
 readTime: "3 min"
-tags: ["clean-code", "learning", "programming", "backend-development", "web-development"]
+tags: ["devlog"]
 ---
 
 Let me set the context first.

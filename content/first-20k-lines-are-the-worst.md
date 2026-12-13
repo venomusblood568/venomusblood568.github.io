@@ -2,7 +2,7 @@
 title: "First 20K Lines Are the Worst"
 date: "2026-11-09"
 readTime: "2 min"
-tags: ["programming", "devlog", "personal-development", "learning", "coding"]
+tags: ["devlog"]
 ---
 
 I once heard someone say that the first 20K lines of any project are going to be bad. Like, really bad.

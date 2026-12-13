@@ -2,7 +2,7 @@
 title: "From knowing nothing about SEO to 144K impressions"
 date: "2026-12-10"
 readTime: "3 min"
-tags: ["seo", "seo-tips", "landing-pages", "landing-page-optimization", "learning"]
+tags: ["seo"]
 ---
 
 Story time.

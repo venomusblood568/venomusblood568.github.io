@@ -2,7 +2,7 @@
 title: "Have You Seen People in the Gym?"
 date: "2026-08-27"
 readTime: "4 min"
-tags: ["gym", "life", "life-lessons", "diary", "learning"]
+tags: ["life"]
 ---
 
 Have you ever actually seen people in the gym?

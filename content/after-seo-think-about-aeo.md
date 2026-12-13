@@ -2,7 +2,7 @@
 title: "After SEO, Think About AEO"
 date: "2026-12-12"
 readTime: "4 min"
-tags: ["seo", "seo-tips", "learning", "branding", "landing-page-optimization"]
+tags: ["seo"]
 ---
 
 Before I tell you anything about AEO, I want to make one thing clear: SEO is the foundation. Before thinking about AEO, make sure your SEO is in place.

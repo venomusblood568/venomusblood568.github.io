@@ -2,7 +2,7 @@
 title: "Noise vs Real Work"
 date: "2026-11-27"
 readTime: "3 min"
-tags: ["programming", "learning", "devlog", "personal-development", "computer-science"]
+tags: ["devlog"]
 ---
 
 I think one of the biggest differences between working in big companies and small startups is how you approach work.

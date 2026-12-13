@@ -2,7 +2,7 @@
 title: "What the heck is Agentic Browsing ?"
 date: "2026-12-03"
 readTime: "2 min"
-tags: ["developer", "learning", "programming", "browser", "agentic-ai"]
+tags: ["seo"]
 ---
 
 Recently, while checking PageSpeed Insights, a new section caught my attention, and that was Agentic Browsing.

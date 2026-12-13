@@ -3,158 +3,126 @@
     "title": "After SEO, Think About AEO",
     "date": "2026-12-12",
     "readTime": "4 min",
-    "tags": [
-      "seo",
-      "seo-tips",
-      "learning",
-      "branding",
-      "landing-page-optimization"
-    ]
+    "tags": ["seo"]
   },
   {
     "title": "From knowing nothing about SEO to 144K impressions",
     "date": "2026-12-10",
     "readTime": "3 min",
-    "tags": [
-      "seo",
-      "seo-tips",
-      "landing-pages",
-      "landing-page-optimization",
-      "learning"
-    ]
+    "tags": ["seo"]
   },
   {
     "title": "What the heck is Agentic Browsing ?",
     "date": "2026-12-03",
     "readTime": "2 min",
-    "tags": ["developer", "learning", "programming", "browser", "agentic-ai"]
+    "tags": ["seo"]
   },
   {
     "title": "Noise vs Real Work",
     "date": "2026-11-27",
     "readTime": "3 min",
-    "tags": [
-      "programming",
-      "learning",
-      "devlog",
-      "personal-development",
-      "computer-science"
-    ]
+    "tags": ["devlog"]
   },
   {
     "title": "First 20K Lines Are the Worst",
     "date": "2026-11-09",
     "readTime": "2 min",
-    "tags": [
-      "programming",
-      "devlog",
-      "personal-development",
-      "learning",
-      "coding"
-    ]
+    "tags": ["devlog"]
   },
   {
     "title": "Go all in",
     "date": "2026-11-08",
     "readTime": "4 min",
-    "tags": [
-      "programming",
-      "learning",
-      "clean-code",
-      "web-development",
-      "backend-development"
-    ]
+    "tags": ["devlog"]
   },
   {
     "title": "Journey to Understand a New Codebase",
     "date": "2026-11-07",
     "readTime": "3 min",
-    "tags": [
-      "clean-code",
-      "learning",
-      "programming",
-      "backend-development",
-      "web-development"
-    ]
+    "tags": ["devlog"]
   },
   {
     "title": "The idea failed",
     "date": "2026-11-06",
     "readTime": "2 min",
-    "tags": [
-      "developer",
-      "programming",
-      "startup-lessons",
-      "web-development",
-      "learning"
-    ]
+    "tags": ["product"]
   },
   {
     "title": "Have You Seen People in the Gym?",
     "date": "2026-08-27",
     "readTime": "4 min",
-    "tags": ["gym", "life", "life-lessons", "diary", "learning"]
+    "tags": ["life"]
   },
   {
     "title": "That Looks Sick. Now Make It Work.",
     "date": "2026-08-23",
     "readTime": "4 min",
-    "tags": ["ux-design", "product-design", "web-development", "design"]
+    "tags": ["product"]
   },
   {
     "title": "A Problem Deeper Than It Appears",
     "date": "2026-08-19",
     "readTime": "3 min",
-    "tags": ["system-design", "product-design", "ux", "architecture"]
+    "tags": ["product"]
   },
   {
     "title": "A Random Thought That Removed Four User Steps",
     "date": "2026-08-16",
     "readTime": "2 min",
-    "tags": ["product-design", "system-design", "ux", "frontend", "developer"]
+    "tags": ["product"]
   },
   {
     "title": "I Was Reopening the Same 7 Websites Every Day",
     "date": "2026-06-14",
     "readTime": "2 min",
-    "tags": ["git", "internals", "devtools"]
+    "tags": ["devlog"]
   },
   {
     "title": "Headless UI Architecture: One Layer, One Responsibility",
     "date": "2026-02-08",
     "readTime": "4 min",
-    "tags": ["architecture", "system-design", "frontend", "react", "typescript"]
+    "tags": ["frontend"]
   },
   {
     "title": "Intro to Headless UI Architecture",
     "date": "2026-01-24",
     "readTime": "3 min",
-    "tags": ["architecture", "frontend", "headless-ui"]
+    "tags": ["frontend"]
   },
   {
     "title": "When Analytics Miss a User",
     "date": "2026-01-18",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "tags": ["product"]
   },
   {
     "title": "Simply create portal",
     "date": "2025-12-30",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "tags": ["frontend"]
   },
   {
     "title": "Microservices: What?",
     "date": "2025-10-12",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "tags": ["backend"]
   },
-  { "title": "CORS under the hood", "date": "2025-07-02", "readTime": "3 min" },
+  {
+    "title": "CORS under the hood",
+    "date": "2025-07-02",
+    "readTime": "3 min",
+    "tags": ["backend"]
+  },
   {
     "title": "Transactions in Mongoose",
     "date": "2025-06-02",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "tags": ["backend"]
   },
   {
     "title": "Want to escape reality read this",
     "date": "2025-05-28",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "tags": ["life"]
   }
 ]

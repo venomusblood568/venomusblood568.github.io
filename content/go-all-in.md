@@ -2,7 +2,7 @@
 title: "Go all in"
 date: "2026-11-08"
 readTime: "4 min"
-tags: ["programming", "learning", "clean-code", "web-development", "backend-development"]
+tags: ["devlog"]
 ---
 
 Let me set the context.
